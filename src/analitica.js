@@ -226,3 +226,47 @@ function clientesRecurrentesMap(ventas) {
   return recurrentes;
 }
 Object.assign(module.exports, { clientesRecurrentesSet, comprasPorCliente, clientesRecurrentesMap });
+
+function comboRegaloBruta(catalogo, valor) {
+  for (let i = 0; i < catalogo.length; i++) {
+    for (let j = i + 1; j < catalogo.length; j++) {
+      if (catalogo[i].producto !== catalogo[j].producto && catalogo[i].precio + catalogo[j].precio === valor) return [catalogo[i], catalogo[j]];
+    }
+  }
+  return null;
+}
+function comboRegalo(catalogo, valor) {
+  const vistos = new Map();
+  for (const producto of catalogo) {
+    const otro = vistos.get(valor - producto.precio);
+    if (otro && otro.producto !== producto.producto) return [otro, producto];
+    vistos.set(producto.precio, producto);
+  }
+  return null;
+}
+function productoEstrellaPorCiudad(ventas) {
+  const ciudades = new Map();
+  for (const venta of ventas) {
+    const ciudad = venta.ciudad.trim().toLowerCase();
+    const producto = venta.producto.trim().toLowerCase();
+    if (!ciudades.has(ciudad)) ciudades.set(ciudad, new Map());
+    const frecuencias = ciudades.get(ciudad);
+    frecuencias.set(producto, (frecuencias.get(producto) || 0) + 1);
+  }
+  const resultado = new Map();
+  for (const [ciudad, frecuencias] of ciudades) {
+    let estrella = null;
+    for (const [producto, apariciones] of frecuencias) {
+      // Empate: primer producto que apareció en el historial de esa ciudad.
+      if (estrella === null || apariciones > estrella.apariciones) estrella = { producto, apariciones };
+    }
+    resultado.set(ciudad, estrella);
+  }
+  return resultado;
+}
+function primerClienteUnico(ventas) {
+  const compras = comprasPorCliente(ventas);
+  for (const { cliente } of ventas) if (compras.get(cliente) === 1) return cliente;
+  return null;
+}
+Object.assign(module.exports, { comboRegaloBruta, comboRegalo, productoEstrellaPorCiudad, primerClienteUnico });

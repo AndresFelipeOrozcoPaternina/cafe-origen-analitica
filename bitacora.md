@@ -99,3 +99,8 @@ RENDIMIENTO.md reúne complejidades, evidencia, proyección, riesgos y plan prev
 4. Optimizar: guardar clientes vistos y repetidos; alternativamente contar compras por cliente.
 5. Implementar: Set.has/add y Map.has/get/set con tiempo esperado O(n), espacio O(u), u clientes distintos.
 6. Probar: comparar listas ordenadas del original, Set y Map con Día 1 y 5.000 ventas; pruebas y tabla reproducibles en verificar-v1.js y benchmark.js. Usar memoria evita repetir búsquedas y comparaciones.
+
+## MiniReto 10: complementos y frecuencias
+Traza de $87.000: Nariño 26.000 busca 61.000 (no existe), se guarda; Huila 42.000 busca 45.000 (no existe), se guarda; Sierra 45.000 encuentra Huila 42.000 y retorna dos productos distintos. Para 61.000: Nariño y Taza; para 1: null. Fuerza bruta O(p²), espacio O(1); Map O(p) esperado y espacio O(p). El catálogo contiene una fila por producto.
+
+Producto estrella cuenta apariciones, no unidades; los empates se resuelven con el primer producto aparecido en esa ciudad. Se normalizan ciudad y producto. Dos fases sobre n registros y sus pares ciudad-producto: O(n), memoria O(n) en general. primerClienteUnico cuenta y luego recorre en orden: O(n) y O(u); devuelve C04 con Día 1. En vacío, combo y único devuelven null y estrellas un Map vacío.
