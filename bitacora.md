@@ -155,3 +155,24 @@ Con 100.000 días y k=7: bruta 5,505 ms; ventana 1,055 ms (medianas). Ambas devu
 
 ## MiniReto 12, paso 4: documentación del producto
 README.md explica instalación sin dependencias, CLI, mediciones, reglas, estructura y límites. Se diferencia el conjunto de seis días reales de la serie de treinta días del ejercicio. Otra persona puede ejecutar tanto el repositorio como el ZIP sin depender del historial de Git.
+
+## MiniReto 12, paso 5: cierre y mapa de construcción
+
+| MiniReto | Resultado construido | Estrategia o aprendizaje |
+| --- | --- | --- |
+| 1. Primer tueste | datos.js y revisión del modelo | Identificar normalización, cero y clientes repetidos |
+| 2. Números del día | Indicadores escalares | Recorrer, acumular y tratar vacíos |
+| 3. Del ciclo al método | Agrupaciones y ranking | reduce para diccionarios y sort para totales |
+| 4. Analítica v0.1 | Reporte y depuración | Reproducir errores, hipótesis y regresión |
+| 5. Costo por reporte | Generador, contador y medir.js | Predecir antes de contar visitas y comparaciones |
+| 6. Reporte lento | Original y diagnóstico | Contar pares, medir y descubrir includes |
+| 7. Tiempo y memoria | Dos totales por ciudad | Evitar arreglos intermedios con una pasada |
+| 8. Analítica v0.2 | RENDIMIENTO.md y plan previo | Priorizar por crecimiento y memoria |
+| 9. Recurrentes lineales | Set y Map | Guardar información para eliminar búsquedas repetidas |
+| 10. Combos y frecuencias | Catálogo, regalo, estrellas y cupón | Complementos y conteo por clave |
+| 11. Racha y presupuesto | Ventana y dos punteros | Reutilizar sumas y descartar pares imposibles |
+| 12. Analítica v1.0 | CLI, pruebas, informe y entrega | Integrar, medir con la misma entrada y documentar |
+
+Los retos 1–4 aportan la base funcional; 5–8 la evidencia; 9–11 las optimizaciones y análisis; 12 los reúne en el producto. Los datos originales y su historial se conservaron. Los nuevos retos tienen un commit propio, y los pasos de lanzamiento se separan en commits y pushes individuales. No se reescribió el historial previo.
+
+La revisión de un compañero sigue pendiente: no se enviaron mensajes a terceros ni se atribuyó una observación inexistente. La revisión propia detectó dos matices: includes puede llevar el peor caso a O(n³), y la fuerza bruta de ventanas con k fijo también es O(n), aunque haga más sumas. Ambos quedaron corregidos en la documentación.
