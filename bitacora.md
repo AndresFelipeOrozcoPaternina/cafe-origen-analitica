@@ -152,3 +152,6 @@ Los lotes pequeños tienen ruido y no muestran una razón exacta; entre 10.000 y
 
 ### Comparación del MiniReto 11
 Con 100.000 días y k=7: bruta 5,505 ms; ventana 1,055 ms (medianas). Ambas devuelven exactamente el mismo resultado en septiembre y en los 100.000 días generados de las pruebas.
+
+## MiniReto 12, paso 4: documentación del producto
+README.md explica instalación sin dependencias, CLI, mediciones, reglas, estructura y límites. Se diferencia el conjunto de seis días reales de la serie de treinta días del ejercicio. Otra persona puede ejecutar tanto el repositorio como el ZIP sin depender del historial de Git.
