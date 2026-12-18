@@ -115,3 +115,40 @@ El reporte incorpora Set, frecuencias, regalo, cupón y ventana sobre los totale
 
 ## MiniReto 12, paso 2: comparación de versiones
 Se preservó el código v0.1 del commit b986d07 como fixture para comparar reportes reales sin atribuirle funciones posteriores. benchmark.js conserva muestras, entorno y semilla. Medianas: original con 10.000 ventas, 2.527,681 ms; Set con 100.000, 44,329 ms; Map con 100.000, 27,850 ms. El reporte completo v1.0 con 100.000 tuvo mediana de 1.149,971 ms, incluida generación, arranque y salida. La v0.1 hizo 1.112,415 ms, con menos funciones: no se afirma una mejora global de velocidad donde la medición no la demuestra. Los tiempos pequeños fluctúan por calentamiento y carga; no se fuerza una razón exacta. Las pruebas ya no requieren Git, para funcionar también al extraer el ZIP.
+
+## MiniReto 12, paso 3: evidencia consolidada
+La tabla completa de complejidades y proyecciones por función está en [RENDIMIENTO.md](RENDIMIENTO.md). Se distingue el peor caso general de un catálogo fijo. Las mediciones sin redondear están en [mediciones/benchmark.json](mediciones/benchmark.json) y [mediciones/recurrentes.json](mediciones/recurrentes.json).
+
+### Operaciones del MiniReto 5
+
+| n | Total vendido | Venta mayor | Total por ciudad | Primera venta |
+| --- | --- | --- | --- | --- |
+| 100 | 100 | 299 | 100 | 1 |
+| 1.000 | 1.000 | 2.999 | 1.000 | 1 |
+| 10.000 | 10.000 | 29.999 | 10.000 | 1 |
+| 100.000 | 100.000 | 299.999 | 100.000 | 1 |
+
+### Diagnóstico del MiniReto 6
+
+| n | Tiempo ms | Razón al duplicar |
+| --- | --- | --- |
+| 1.000 | 9,886 | — |
+| 2.000 | 25,513 | 2,58 |
+| 4.000 | 119,531 | 4,69 |
+| 8.000 | 595,180 | 4,98 |
+| 16.000 | 2.301,554 | 3,87 |
+
+Desde 16.000, el modelo de pares da 89.904,461 ms para 100.000 y 8.990.446,094 ms para 1.000.000. El modelo conservador con includes da 561.902,881 ms y 561.902.880,859 ms respectivamente: t(N)=t(16.000)×(N/16.000)^exponente. No son tiempos ejecutados.
+
+### Comparación del MiniReto 9 (medianas, ms)
+
+| n | Original | Set | Map |
+| --- | --- | --- | --- |
+| 1.000 | 41,393 | 6,947 | 20,739 |
+| 10.000 | 2.527,681 | 5,218 | 4,330 |
+| 100.000 | Omitida por estimación | 44,329 | 27,850 |
+
+Los lotes pequeños tienen ruido y no muestran una razón exacta; entre 10.000 y 100.000 el crecimiento optimizado es muy inferior al de los pares. Se midió, no se ajustaron números para que coincidieran con la teoría.
+
+### Comparación del MiniReto 11
+Con 100.000 días y k=7: bruta 5,505 ms; ventana 1,055 ms (medianas). Ambas devuelven exactamente el mismo resultado en septiembre y en los 100.000 días generados de las pruebas.
