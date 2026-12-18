@@ -73,3 +73,13 @@ El total fue de $985.000 y 21 unidades. Comprobé que no hubiera grupos repetido
 
 ## MiniReto 5: predicción antes de medir
 Al multiplicar n por diez, predigo diez veces más visitas para totalVendido y totalPorCiudad, aproximadamente diez veces para ventaMayor y el mismo costo para primeraVenta. Se cuentan visitas y comparaciones explícitas del algoritmo, no instrucciones internas de JavaScript ni controles de los ciclos. El contador se pasa por referencia.
+
+## MiniReto 5: contraste
+n = 100, 1.000, 10.000, 100.000: totalVendido y totalPorCiudad cuentan n; ventaMayor cuenta 3n−1; primeraVenta cuenta 1. Se confirma la predicción: las tres primeras son O(n), la última O(1).
+
+## MiniReto 6: diagnóstico
+Con cinco ventas se comparan los pares (0,1), (0,2), (0,3), (0,4), (1,2), (1,3), (1,4), (2,3), (2,4), (3,4): diez comparaciones de clientes. Para n hay n(n−1)/2 pares. Los datos originales dan C01, C02 y C03.
+
+Los tiempos reales y las estimaciones se conservan en mediciones/recurrentes.json. La tabla de pares crece casi por cuatro al duplicar n; el tiempo fluctúa por JIT, caché y distribución. includes cuesta O(r): además de los pares, se recorren recurrentes cuando coincide un cliente. En el peor caso (muchos clientes repetidos), el trabajo puede llegar a Θ(n³); O(n²) solo describe los pares, no todo el algoritmo. Se muestran proyecciones cuadrática y cúbica, no garantías. No se ejecutan 100.000: la estimación conservadora supera dos minutos.
+
+Para la gerente: el reporte vuelve a revisar las mismas compras y a buscar clientes ya identificados. Con el doble de historial hace muchas más revisiones; necesitamos guardar lo que ya sabemos de cada cliente.
