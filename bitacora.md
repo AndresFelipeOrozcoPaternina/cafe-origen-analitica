@@ -88,3 +88,6 @@ Para la gerente: el reporte vuelve a revisar las mismas compras y a buscar clien
 Se comprobó igualdad exacta para 10.000 ventas. La cadena hace dos recorridos de n y dos de m ventas filtradas: n+n+m+m ≤ 4n; crea tres arreglos y n objetos normalizados. Tiempo O(n), espacio O(n). La pasada única hace un recorrido de n, sin arreglos nuevos: tiempo O(n), espacio O(1). O(4n) se simplifica a O(n) porque Big O elimina constantes. Elegimos totalCiudadUnaPasada: es legible y evita las copias.
 
 Memoria del motor: valorVenta, totalVendido, unidadesVendidas, ventaMayor, ticketpromedio, ventasPorCiudad y sus reducciones escalares usan O(1); las agrupaciones por ciudad O(c); unidadesPorProducto O(p); topProductosPorValor O(n+p) por su copia de ventas; ventasDelDia O(n); recurrentes original O(r). c, p y r pueden crecer hasta n. Los cuatro nombres del generador no convierten el caso general de agrupación en constante.
+
+## MiniReto 8: informe v0.2
+RENDIMIENTO.md reúne complejidades, evidencia, proyección, riesgos y plan previo a implementar la mejora. La revisión por un compañero queda pendiente: no hay una observación externa recibida y no se inventa. Corrección de revisión técnica propia: includes impide afirmar O(n²) como peor caso total; se documenta O(n³).
