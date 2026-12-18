@@ -83,3 +83,8 @@ Con cinco ventas se comparan los pares (0,1), (0,2), (0,3), (0,4), (1,2), (1,3),
 Los tiempos reales y las estimaciones se conservan en mediciones/recurrentes.json. La tabla de pares crece casi por cuatro al duplicar n; el tiempo fluctúa por JIT, caché y distribución. includes cuesta O(r): además de los pares, se recorren recurrentes cuando coincide un cliente. En el peor caso (muchos clientes repetidos), el trabajo puede llegar a Θ(n³); O(n²) solo describe los pares, no todo el algoritmo. Se muestran proyecciones cuadrática y cúbica, no garantías. No se ejecutan 100.000: la estimación conservadora supera dos minutos.
 
 Para la gerente: el reporte vuelve a revisar las mismas compras y a buscar clientes ya identificados. Con el doble de historial hace muchas más revisiones; necesitamos guardar lo que ya sabemos de cada cliente.
+
+## MiniReto 7: tiempo y memoria
+Se comprobó igualdad exacta para 10.000 ventas. La cadena hace dos recorridos de n y dos de m ventas filtradas: n+n+m+m ≤ 4n; crea tres arreglos y n objetos normalizados. Tiempo O(n), espacio O(n). La pasada única hace un recorrido de n, sin arreglos nuevos: tiempo O(n), espacio O(1). O(4n) se simplifica a O(n) porque Big O elimina constantes. Elegimos totalCiudadUnaPasada: es legible y evita las copias.
+
+Memoria del motor: valorVenta, totalVendido, unidadesVendidas, ventaMayor, ticketpromedio, ventasPorCiudad y sus reducciones escalares usan O(1); las agrupaciones por ciudad O(c); unidadesPorProducto O(p); topProductosPorValor O(n+p) por su copia de ventas; ventasDelDia O(n); recurrentes original O(r). c, p y r pueden crecer hasta n. Los cuatro nombres del generador no convierten el caso general de agrupación en constante.
