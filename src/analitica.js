@@ -203,3 +203,26 @@ function totalCiudadUnaPasada(ventas, ciudad) {
 }
 Object.assign(module.exports, { totalCiudadCadena, totalCiudadUnaPasada,
   totalCiudad: totalCiudadUnaPasada, totalPorCiudad: TotalPorCiudadM });
+
+function clientesRecurrentesSet(ventas) {
+  const vistos = new Set();
+  const recurrentes = new Set();
+  for (const { cliente } of ventas) {
+    if (vistos.has(cliente)) recurrentes.add(cliente);
+    else vistos.add(cliente);
+  }
+  return recurrentes.size === 0 ? [] : [...recurrentes];
+}
+function comprasPorCliente(ventas) {
+  const compras = new Map();
+  for (const { cliente } of ventas) compras.set(cliente, compras.has(cliente) ? compras.get(cliente) + 1 : 1);
+  return compras;
+}
+function clientesRecurrentesMap(ventas) {
+  const recurrentes = [];
+  for (const [cliente, compras] of comprasPorCliente(ventas)) {
+    if (compras > 1) recurrentes.push(cliente);
+  }
+  return recurrentes;
+}
+Object.assign(module.exports, { clientesRecurrentesSet, comprasPorCliente, clientesRecurrentesMap });

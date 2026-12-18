@@ -91,3 +91,11 @@ Memoria del motor: valorVenta, totalVendido, unidadesVendidas, ventaMayor, ticke
 
 ## MiniReto 8: informe v0.2
 RENDIMIENTO.md reúne complejidades, evidencia, proyección, riesgos y plan previo a implementar la mejora. La revisión por un compañero queda pendiente: no hay una observación externa recibida y no se inventa. Corrección de revisión técnica propia: includes impide afirmar O(n²) como peor caso total; se documenta O(n³).
+
+## MiniReto 9: seis fases
+1. Entender: entra un historial y salen clientes con más de un registro, sin duplicados; el orden no es relevante. Se conserva el criterio del original, incluida cantidad cero.
+2. Ejemplos: [] → []; un cliente una vez → []; dos ventas del mismo → ese cliente. Día 1 → C01, C02, C03.
+3. Fuerza bruta: comparar todos los pares y usar includes, O(n³) en el peor caso.
+4. Optimizar: guardar clientes vistos y repetidos; alternativamente contar compras por cliente.
+5. Implementar: Set.has/add y Map.has/get/set con tiempo esperado O(n), espacio O(u), u clientes distintos.
+6. Probar: comparar listas ordenadas del original, Set y Map con Día 1 y 5.000 ventas; pruebas y tabla reproducibles en verificar-v1.js y benchmark.js. Usar memoria evita repetir búsquedas y comparaciones.
