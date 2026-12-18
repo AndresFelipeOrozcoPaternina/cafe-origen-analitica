@@ -6,7 +6,8 @@ const a = require('./analitica');
 const ventas = new Datos().ventas;
 
 // Depuración estratégica: ejecutar las funciones originales del MiniReto previo.
-const original = execFileSync('git', ['show', '289476d:src/analitica.js'], { encoding: 'utf8' });
+const original = require('node:fs').readFileSync(require('node:path').join(__dirname,
+  '../pruebas/fixtures/analitica-depuracion.js'), 'utf8');
 const contexto = { require, module: { exports: {} }, console: { log() {} } };
 vm.runInNewContext(original, contexto);
 const antes = contexto.module.exports;
