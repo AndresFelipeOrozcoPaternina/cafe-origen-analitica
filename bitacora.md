@@ -176,3 +176,6 @@ README.md explica instalación sin dependencias, CLI, mediciones, reglas, estruc
 Los retos 1–4 aportan la base funcional; 5–8 la evidencia; 9–11 las optimizaciones y análisis; 12 los reúne en el producto. Los datos originales y su historial se conservaron. Los nuevos retos tienen un commit propio, y los pasos de lanzamiento se separan en commits y pushes individuales. No se reescribió el historial previo.
 
 La revisión de un compañero sigue pendiente: no se enviaron mensajes a terceros ni se atribuyó una observación inexistente. La revisión propia detectó dos matices: includes puede llevar el peor caso a O(n³), y la fuerza bruta de ventanas con k fijo también es O(n), aunque haga más sumas. Ambos quedaron corregidos en la documentación.
+
+## MiniReto 12, paso 6: lanzamiento v1.0
+Se clonó desde GitHub en un directorio nuevo y se ejecutó npm test sin instalar dependencias. Pasaron la regresión original, la comparación de recurrentes con Día 1 y 5.000 ventas, las ventanas con 100.000 días, los casos borde y el reporte CLI de 100.000 ventas en 464,97 ms. node src/medir.js reprodujo los cuatro tamaños y conteos esperados. El clon quedó limpio. Se prepara la etiqueta v1.0 y un ZIP de los archivos versionados, sin dependencias de Git para ejecutar las pruebas.
