@@ -70,3 +70,6 @@ Usé `ventasDelDia` para buscar las ventas por fecha:
 Ejecuté el reporte y revisé las cuatro secciones: resumen general, ventas por ciudad, unidades por producto y los tres productos que más dinero generan.
 
 El total fue de $985.000 y 21 unidades. Comprobé que no hubiera grupos repetidos ni aparecieran `NaN` o `undefined`. También revisé que las cuentas no cambiaran los datos originales.
+
+## MiniReto 5: predicción antes de medir
+Al multiplicar n por diez, predigo diez veces más visitas para totalVendido y totalPorCiudad, aproximadamente diez veces para ventaMayor y el mismo costo para primeraVenta. Se cuentan visitas y comparaciones explícitas del algoritmo, no instrucciones internas de JavaScript ni controles de los ciclos. El contador se pasa por referencia.
