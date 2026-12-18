@@ -135,9 +135,7 @@ function unidadesPorProducto(ventas){
 }
 
 function topProductosPorValor(ventas, k) {
-  const copiaVentas = [...ventas];
-
-  const totalesPorProducto = copiaVentas.reduce((acc, venta) => {
+  const totalesPorProducto = ventas.reduce((acc, venta) => {
     const prod = venta.producto.trim().toLowerCase();
     acc[prod] = (acc[prod] || 0) + valorVenta(venta);
     return acc;

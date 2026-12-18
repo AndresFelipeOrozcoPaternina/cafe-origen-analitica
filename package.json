@@ -1,0 +1,13 @@
+{
+  "name": "cafe-origen-analitica",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Motor de analítica de ventas de Café Origen",
+  "scripts": {
+    "start": "node src/reporte.js",
+    "test": "node src/verificar.js && node src/verificar-v1.js",
+    "medir": "node src/medir.js",
+    "benchmark": "node src/benchmark.js"
+  },
+  "engines": { "node": ">=18" }
+}
